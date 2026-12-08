@@ -1,0 +1,31 @@
+# Python & Environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+
+# Datasets & Model Weights (không đẩy lên GitHub)
+data/*
+!data/.gitkeep
+*.pth
+*.pt
+*.onnx
+*.ckpt
+
+# Kết quả thực nghiệm nặng (chỉ giữ báo cáo tổng hợp nếu cần)
+experiments/*
+!experiments/.gitkeep
+results/*
+!results/.gitkeep
+
+# OS & IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
