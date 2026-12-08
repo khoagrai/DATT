@@ -41,7 +41,8 @@ DATT/
 ├── data/                           # Thư mục chứa dữ liệu ảnh đầu vào (ignored trên Git)
 ├── experiments/                    # Thư mục lưu kết quả thô từng lượt chạy (ignored trên Git)
 └── reports/figures/                # Bảng tổng hợp & 5 biểu đồ phân tích chuẩn báo cáo
-3. Cài đặt môi trường & Kiểm thử3.1. Tạo môi trường ảo và cài thư việnBashgit clone [https://github.com/khoagrai/DATT.git](https://github.com/khoagrai/DATT.git)
+## 3. Cài đặt môi trường & Kiểm thử
+3.1. Tạo môi trường ảo và cài thư việnBashgit clone [https://github.com/khoagrai/DATT.git](https://github.com/khoagrai/DATT.git)
 cd DATT
 
 python -m venv .venv
@@ -56,7 +57,8 @@ python -m src.evaluation_metrics selftest
 
 # Chạy toàn bộ unit tests cho CNN, ViT và ExperimentStore
 python -m pytest tests/ -q
-4. Hướng dẫn chạy Thực nghiệm & Web DemoBước 1: Chuẩn bị dữ liệu ảnhĐặt tập ảnh kiểm thử (ImageNet / PASCAL VOC) vào thư mục data/val_subset, hoặc chạy script tải nhanh 100 ảnh chuẩn ImageNet-1k (Imagenette):Bashpython -m scripts.prepare_sample_data
+## 4. Hướng dẫn chạy Thực nghiệm & Web Demo
+Bước 1: Chuẩn bị dữ liệu ảnhĐặt tập ảnh kiểm thử (ImageNet / PASCAL VOC) vào thư mục data/val_subset, hoặc chạy script tải nhanh 100 ảnh chuẩn ImageNet-1k (Imagenette):Bashpython -m scripts.prepare_sample_data
 Bước 2: Chạy các thí nghiệm tiên quyết (Kế hoạch v2.0)Bash# E5.4: Kiểm định hội tụ Integrated Gradients (tìm số bước tích phân đạt |delta| < 0.1)
 python -m scripts.run_prerequisites --task e54 --model resnet50 --data-dir data/val_subset --max-images 30 --out experiments/e54_resnet50.json
 
@@ -72,4 +74,5 @@ Kết quả xuất ra tại reports/figures/ bao gồm:table1_summary.md & table
 # Tạo link public tạm thời để trình bày trực tiếp:
 python app.py --share
 Truy cập địa chỉ http://127.0.0.1:7860 trên trình duyệt để sử dụng 3 chế độ: Phân tích đơn phương pháp, So sánh đa phương pháp song song, và Giải thích chỉ số.
-6. Nhóm thực hiệnNguyễn Đỗ Đăng Khoa — MSSV: 2311615
+
+## 5. Nhóm thực hiệnNguyễn Đỗ Đăng Khoa — MSSV: 2311615
