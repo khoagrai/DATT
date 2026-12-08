@@ -20,7 +20,7 @@ Hệ thống thực nghiệm định lượng và giao diện trực quan hóa �
 
 ## 2. Cấu trúc thư mục dự án
 
-___BT___text
+```text
 DATT/
 ├── app.py                          # Giao diện Web Prototype Demo (Gradio 3 tab)
 ├── pyproject.toml                  # Cấu hình pytest tự động nhận diện package src
@@ -41,34 +41,36 @@ DATT/
 ├── data/                           # Thư mục chứa dữ liệu ảnh đầu vào (ignored trên Git)
 ├── experiments/                    # Thư mục lưu kết quả thô từng lượt chạy (ignored trên Git)
 └── reports/figures/                # Bảng tổng hợp & 5 biểu đồ phân tích chuẩn báo cáo
-___BT___
+```
 
 ---
 
 ## 3. Cài đặt môi trường & Kiểm thử
 
 ### 3.1. Tạo môi trường ảo và cài thư viện
-___BT___bash
+
+```bash
 git clone https://github.com/khoagrai/DATT.git
 cd DATT
 
 python -m venv .venv
-#### Windows (PowerShell):
+# Windows (PowerShell):
 .\.venv\Scripts\Activate.ps1
-#### Linux / macOS:
+# Linux / macOS:
 source .venv/bin/activate
 
 pip install -r requirements.txt
-___BT___
+```
 
 ### 3.2. Kiểm tra tính đúng đắn của hệ thống
-___BT___bash
-#### Kiểm chứng thuật toán Deletion/Insertion AUC trên mô hình tổng hợp có lời giải chuẩn
+
+```bash
+# Kiểm chứng thuật toán Deletion/Insertion AUC trên mô hình tổng hợp có lời giải chuẩn
 python -m src.evaluation_metrics selftest
 
-#### Chạy toàn bộ unit tests cho CNN, ViT và ExperimentStore
+# Chạy toàn bộ unit tests cho CNN, ViT và ExperimentStore
 python -m pytest tests/ -q
-___BT___
+```
 
 ---
 
@@ -76,33 +78,38 @@ ___BT___
 
 ### Bước 1: Chuẩn bị dữ liệu ảnh
 Đặt tập ảnh kiểm thử (ImageNet / PASCAL VOC) vào thư mục `data/val_subset`, hoặc chạy script tải nhanh 100 ảnh chuẩn ImageNet-1k (Imagenette):
-___BT___bash
+
+```bash
 python -m scripts.prepare_sample_data
-___BT___
+```
 
 ### Bước 2: Chạy các thí nghiệm tiên quyết (Kế hoạch v2.0)
-___BT___bash
-#### E5.4: Kiểm định hội tụ Integrated Gradients (tìm số bước tích phân đạt |delta| < 0.1)
+
+```bash
+# E5.4: Kiểm định hội tụ Integrated Gradients (tìm số bước tích phân đạt |delta| < 0.1)
 python -m scripts.run_prerequisites --task e54 --model resnet50 --data-dir data/val_subset --max-images 30 --out experiments/e54_resnet50.json
 
-#### E5.5: Sanity Check Adebayo (phá ngẫu nhiên trọng số từng tầng từ đỉnh xuống đáy mạng)
+# E5.5: Sanity Check Adebayo (phá ngẫu nhiên trọng số từng tầng từ đỉnh xuống đáy mạng)
 python -m scripts.run_prerequisites --task e55 --model vit_b_16 --data-dir data/val_subset --max-images 30 --out experiments/e55_vit.json
-___BT___
+```
 
 ### Bước 3: Chạy Benchmark định lượng hàng loạt
 Pipeline hỗ trợ **resume tự động**: nếu tiến trình bị ngắt giữa chừng, chỉ cần truyền lại `--run-id` của thư mục đang chạy trong `experiments/` để tiếp tục mà không phải tính lại các cặp đã hoàn thành.
-___BT___bash
-#### Chạy trên kiến trúc CNN (ResNet50)
+
+```bash
+# Chạy trên kiến trúc CNN (ResNet50)
 python -m scripts.run_experiment --model resnet50 --data-dir data/val_subset --ig-steps 128
 
-#### Chạy trên kiến trúc Vision Transformer (ViT-B/16)
+# Chạy trên kiến trúc Vision Transformer (ViT-B/16)
 python -m scripts.run_experiment --model vit_b_16 --data-dir data/val_subset --ig-steps 128
-___BT___
+```
 
 ### Bước 4: Tổng hợp thống kê & Xuất biểu đồ báo cáo
-___BT___bash
+
+```bash
 python -m scripts.analyze_and_plot --exp-dir experiments --data-dir data/val_subset --out-dir reports/figures
-___BT___
+```
+
 Kết quả xuất ra tại `reports/figures/` bao gồm:
 * `table1_summary.md` & `table1_quantitative_comparison.csv`: Bảng xếp hạng kèm kiểm định ghép cặp Wilcoxon + hiệu chỉnh Holm-Bonferroni.
 * `fig1_faithfulness_curves.png`: Đường cong Deletion & Insertion trung bình.
@@ -112,11 +119,13 @@ Kết quả xuất ra tại `reports/figures/` bao gồm:
 * `fig5_error_case_studies.png`: Trực quan hóa các trường hợp lỗi sai và thất bại cá thể.
 
 ### Bước 5: Khởi chạy giao diện Web Demo (Gradio)
-___BT___bash
+
+```bash
 python app.py
-#### Tạo link public tạm thời để trình bày trực tiếp:
+# Tạo link public tạm thời để trình bày trực tiếp:
 python app.py --share
-___BT___
+```
+
 Truy cập địa chỉ `http://127.0.0.1:7860` trên trình duyệt để sử dụng 3 chế độ: **Phân tích đơn phương pháp**, **So sánh đa phương pháp song song**, và **Giải thích chỉ số**.
 
 ---
