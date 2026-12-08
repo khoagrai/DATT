@@ -53,9 +53,9 @@ git clone https://github.com/khoagrai/DATT.git
 cd DATT
 
 python -m venv .venv
-# Windows (PowerShell):
+#### Windows (PowerShell):
 .\.venv\Scripts\Activate.ps1
-# Linux / macOS:
+#### Linux / macOS:
 source .venv/bin/activate
 
 pip install -r requirements.txt
@@ -63,10 +63,10 @@ ___BT___
 
 ### 3.2. Kiểm tra tính đúng đắn của hệ thống
 ___BT___bash
-# Kiểm chứng thuật toán Deletion/Insertion AUC trên mô hình tổng hợp có lời giải chuẩn
+#### Kiểm chứng thuật toán Deletion/Insertion AUC trên mô hình tổng hợp có lời giải chuẩn
 python -m src.evaluation_metrics selftest
 
-# Chạy toàn bộ unit tests cho CNN, ViT và ExperimentStore
+#### Chạy toàn bộ unit tests cho CNN, ViT và ExperimentStore
 python -m pytest tests/ -q
 ___BT___
 
@@ -82,20 +82,20 @@ ___BT___
 
 ### Bước 2: Chạy các thí nghiệm tiên quyết (Kế hoạch v2.0)
 ___BT___bash
-# E5.4: Kiểm định hội tụ Integrated Gradients (tìm số bước tích phân đạt |delta| < 0.1)
+#### E5.4: Kiểm định hội tụ Integrated Gradients (tìm số bước tích phân đạt |delta| < 0.1)
 python -m scripts.run_prerequisites --task e54 --model resnet50 --data-dir data/val_subset --max-images 30 --out experiments/e54_resnet50.json
 
-# E5.5: Sanity Check Adebayo (phá ngẫu nhiên trọng số từng tầng từ đỉnh xuống đáy mạng)
+#### E5.5: Sanity Check Adebayo (phá ngẫu nhiên trọng số từng tầng từ đỉnh xuống đáy mạng)
 python -m scripts.run_prerequisites --task e55 --model vit_b_16 --data-dir data/val_subset --max-images 30 --out experiments/e55_vit.json
 ___BT___
 
 ### Bước 3: Chạy Benchmark định lượng hàng loạt
 Pipeline hỗ trợ **resume tự động**: nếu tiến trình bị ngắt giữa chừng, chỉ cần truyền lại `--run-id` của thư mục đang chạy trong `experiments/` để tiếp tục mà không phải tính lại các cặp đã hoàn thành.
 ___BT___bash
-# Chạy trên kiến trúc CNN (ResNet50)
+#### Chạy trên kiến trúc CNN (ResNet50)
 python -m scripts.run_experiment --model resnet50 --data-dir data/val_subset --ig-steps 128
 
-# Chạy trên kiến trúc Vision Transformer (ViT-B/16)
+#### Chạy trên kiến trúc Vision Transformer (ViT-B/16)
 python -m scripts.run_experiment --model vit_b_16 --data-dir data/val_subset --ig-steps 128
 ___BT___
 
@@ -114,7 +114,7 @@ Kết quả xuất ra tại `reports/figures/` bao gồm:
 ### Bước 5: Khởi chạy giao diện Web Demo (Gradio)
 ___BT___bash
 python app.py
-# Tạo link public tạm thời để trình bày trực tiếp:
+#### Tạo link public tạm thời để trình bày trực tiếp:
 python app.py --share
 ___BT___
 Truy cập địa chỉ `http://127.0.0.1:7860` trên trình duyệt để sử dụng 3 chế độ: **Phân tích đơn phương pháp**, **So sánh đa phương pháp song song**, và **Giải thích chỉ số**.
