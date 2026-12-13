@@ -40,6 +40,9 @@ DATT/
 │   └── test_metrics.py             # Unit tests tự động (pytest)
 ├── data/                           # Thư mục chứa dữ liệu ảnh đầu vào (ignored trên Git)
 ├── experiments/                    # Thư mục lưu kết quả thô từng lượt chạy (ignored trên Git)
+├── docs/                           # Thư mục chứa báo cáo và slide
+│   ├── Báo cáo Đồ án Tổng hợp - Giải thích Mô hình Computer Vision.pptx     
+│   └──  BaoCao_DATT.pdf
 └── reports/figures/                # Bảng tổng hợp & 5 biểu đồ phân tích chuẩn báo cáo
 ```
 
